@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Results and outputs
+python/results/
+python/models/*.joblib
+python/*.png
+python/*.log
+*.log
+
+# Dataset files (too large for git)
+dataset/*.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# MT5
+*.ex5
+*.dll
