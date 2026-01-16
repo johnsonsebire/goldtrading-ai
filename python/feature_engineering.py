@@ -52,6 +52,11 @@ class FeatureEngineer:
         # Price patterns
         df = self._add_price_patterns(df)
         
+        # Advanced features for profitability
+        df = self._add_market_regime(df)
+        df = self._add_momentum_quality(df)
+        df = self._add_trend_strength(df)
+        
         # Drop NaN values created by indicators
         initial_rows = len(df)
         df = df.dropna()
@@ -223,6 +228,94 @@ class FeatureEngineer:
         df['consecutive_bearish'] = df['is_bearish'].groupby(
             (df['is_bearish'] != df['is_bearish'].shift()).cumsum()
         ).cumsum()
+        
+        return df
+    
+    def _add_market_regime(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Add market regime detection features"""
+        # ADX for trend strength
+        plus_dm = df['high'].diff()
+        minus_dm = -df['low'].diff()
+        plus_dm[plus_dm < 0] = 0
+        minus_dm[minus_dm < 0] = 0
+        
+        tr = self._calculate_atr(df, 14) * 14  # Total TR
+        plus_di = 100 * (plus_dm.rolling(14).mean() / tr)
+        minus_di = 100 * (minus_dm.rolling(14).mean() / tr)
+        dx = 100 * abs(plus_di - minus_di) / (plus_di + minus_di)
+        df['adx'] = dx.rolling(14).mean()
+        
+        # Market regime classification
+        df['is_trending'] = (df['adx'] > 25).astype(int)
+        df['is_strong_trend'] = (df['adx'] > 40).astype(int)
+        df['is_ranging'] = (df['adx'] < 20).astype(int)
+        
+        # Trend direction
+        df['trend_up'] = (df['ema_21'] > df['ema_50']).astype(int)
+        df['trend_down'] = (df['ema_21'] < df['ema_50']).astype(int)
+        
+        # Volatility regime (relative to recent history)
+        df['volatility_percentile'] = df['atr_14'].rolling(100).apply(
+            lambda x: pd.Series(x).rank(pct=True).iloc[-1] * 100
+        )
+        df['high_volatility'] = (df['volatility_percentile'] > 75).astype(int)
+        df['low_volatility'] = (df['volatility_percentile'] < 25).astype(int)
+        
+        return df
+    
+    def _add_momentum_quality(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Add momentum quality indicators"""
+        # RSI momentum
+        df['rsi_momentum'] = df['rsi_14'].diff(5)
+        df['rsi_oversold_quality'] = ((df['rsi_14'] < 30) & (df['rsi_momentum'] > 0)).astype(int)
+        df['rsi_overbought_quality'] = ((df['rsi_14'] > 70) & (df['rsi_momentum'] < 0)).astype(int)
+        
+        # MACD quality
+        df['macd_acceleration'] = df['macd_hist'].diff()
+        df['macd_bullish_quality'] = ((df['macd'] > df['macd_signal']) & (df['macd_acceleration'] > 0)).astype(int)
+        df['macd_bearish_quality'] = ((df['macd'] < df['macd_signal']) & (df['macd_acceleration'] < 0)).astype(int)
+        
+        # Price momentum consistency
+        df['momentum_5'] = df['close'].pct_change(5)
+        df['momentum_10'] = df['close'].pct_change(10)
+        df['momentum_20'] = df['close'].pct_change(20)
+        df['momentum_aligned'] = (
+            (np.sign(df['momentum_5']) == np.sign(df['momentum_10'])) &
+            (np.sign(df['momentum_10']) == np.sign(df['momentum_20']))
+        ).astype(int)
+        
+        # Volume-price confirmation
+        df['volume_ma'] = df['volume'].rolling(20).mean()
+        df['volume_above_avg'] = (df['volume'] > df['volume_ma'] * 1.5).astype(int)
+        df['price_volume_confirm'] = (
+            ((df['close'] > df['open']) & df['volume_above_avg']) |
+            ((df['close'] < df['open']) & df['volume_above_avg'])
+        ).astype(int)
+        
+        return df
+    
+    def _add_trend_strength(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Add trend strength and quality features"""
+        # EMA alignment (all EMAs in order)
+        df['ema_alignment_bull'] = (
+            (df['ema_8'] > df['ema_21']) & (df['ema_21'] > df['ema_50'])
+        ).astype(int)
+        df['ema_alignment_bear'] = (
+            (df['ema_8'] < df['ema_21']) & (df['ema_21'] < df['ema_50'])
+        ).astype(int)
+        
+        # Price distance from moving averages
+        df['distance_from_ema21'] = (df['close'] - df['ema_21']) / df['ema_21'] * 100
+        df['distance_from_ema50'] = (df['close'] - df['ema_50']) / df['ema_50'] * 100
+        
+        # Higher highs / Lower lows
+        df['higher_high'] = (df['high'] > df['high'].shift(1)).astype(int)
+        df['lower_low'] = (df['low'] < df['low'].shift(1)).astype(int)
+        df['hh_count_10'] = df['higher_high'].rolling(10).sum()
+        df['ll_count_10'] = df['lower_low'].rolling(10).sum()
+        
+        # Trend consistency score
+        df['trend_consistency'] = (df['hh_count_10'] - df['ll_count_10']) / 10
         
         return df
     

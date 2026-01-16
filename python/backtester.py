@@ -16,7 +16,7 @@ warnings.filterwarnings('ignore')
 class Backtester:
     """Backtest trading strategies on historical data"""
     
-    def __init__(self, initial_balance: float = 30.0, lot_size: float = 0.01,
+    def __init__(self, initial_balance: float = 100.0, lot_size: float = 0.01,
                  sl_points: float = 20, tp_points: float = 40,
                  spread_points: float = 3, point_value: float = 0.01):
         """

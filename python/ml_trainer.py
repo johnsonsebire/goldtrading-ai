@@ -271,23 +271,39 @@ class MLTrainer:
         print(cm)
         
         # Calculate trading-specific metrics
-        trading_signals = y_pred[y_pred != 0]  # Only Long/Short signals
-        trading_confidence = confidence[y_pred != 0]
+        trading_signals = y_pred[y_pred != 1]  # Only Long/Short signals (exclude Hold=1)
+        trading_confidence = confidence[y_pred != 1]
         
         print(f"\nTrading Statistics:")
         print(f"  Total signals: {len(trading_signals)}")
-        print(f"  Long signals: {np.sum(trading_signals == 1)}")
-        print(f"  Short signals: {np.sum(trading_signals == -1)}")
-        print(f"  Avg confidence (trading signals): {trading_confidence.mean():.2f}%")
+        print(f"  Long signals: {np.sum(y_pred == 2)}")
+        print(f"  Short signals: {np.sum(y_pred == 0)}")
+        if len(trading_confidence) > 0:
+            print(f"  Avg confidence (trading signals): {trading_confidence.mean():.2f}%")
+        else:
+            print(f"  Avg confidence (trading signals): N/A")
+        
+        # Get feature importance if available
+        top_features = []
+        if hasattr(model, 'feature_importances_'):
+            importance_dict = dict(zip(range(len(model.feature_importances_)), model.feature_importances_))
+            sorted_features = sorted(importance_dict.items(), key=lambda x: x[1], reverse=True)[:20]
+            top_features = [(f"feature_{i}", float(imp)) for i, imp in sorted_features]
         
         metrics = {
             'accuracy': float(accuracy),
-            'precision': [float(p) for p in precision],
-            'recall': [float(r) for r in recall],
+            'precision_short': float(precision[0]) if len(precision) > 0 else 0.0,
+            'precision_hold': float(precision[1]) if len(precision) > 1 else 0.0,
+            'precision_long': float(precision[2]) if len(precision) > 2 else 0.0,
+            'recall_short': float(recall[0]) if len(recall) > 0 else 0.0,
+            'recall_hold': float(recall[1]) if len(recall) > 1 else 0.0,
+            'recall_long': float(recall[2]) if len(recall) > 2 else 0.0,
             'mean_confidence': float(confidence.mean()),
-            'total_signals': int(len(trading_signals)),
-            'long_signals': int(np.sum(trading_signals == 2)),
-            'short_signals': int(np.sum(trading_signals == 0))
+            'total_signals': int(len(y_pred)),
+            'long_signals': int(np.sum(y_pred == 2)),
+            'short_signals': int(np.sum(y_pred == 0)),
+            'hold_signals': int(np.sum(y_pred == 1)),
+            'top_features': top_features
         }
         
         return metrics

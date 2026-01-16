@@ -46,7 +46,7 @@ print(f"   Mean confidence: {confidence_scores.mean():.1f}%")
 # Run backtest
 print("\n5. Running backtest...")
 backtester = Backtester(
-    initial_balance=30.0,
+    initial_balance=1000.0,
     lot_size=0.01,
     sl_points=20,
     tp_points=40,

@@ -1,0 +1,202 @@
+======================================================================
+OPTIMIZED BACKTEST - Full Dataset Model
+======================================================================
+
+1. Loading most recent model...
+   Model: models/xgboost_full_20260116_191741_20260116_191741.joblib
+   ✓ Model loaded successfully!
+
+2. Loading test data (2023-2025)...
+Loading 15m data from ../dataset/XAU_15m_data.csv...
+Loaded 68804 bars from 2023-01-03 01:00:00 to 2025-12-31 23:45:00
+   ✓ Loaded 68,804 bars
+   Date range: 2023-01-03 01:00:00 to 2025-12-31 23:45:00
+
+3. Generating features...
+Generating features...
+Dropped 199 rows with NaN values (warmup period)
+Total features generated: 92
+   ✓ Generated features for 68,605 samples
+
+4. Generating predictions...
+   ✓ Predictions generated:
+      Short (0): 64,539 (94.1%)
+      Hold (1):  0 (0.0%)
+      Long (2):  4,066 (5.9%)
+   Mean confidence: 64.8%
+
+======================================================================
+5. Running optimized backtests...
+======================================================================
+
+--- Testing with $30 account ---
+Running backtest on 68605 bars...
+Initial balance: $30.00
+Confidence threshold: 50%
+
+  Confidence 50%:
+    Trades: 33825
+    Win Rate: 14.7%
+    Profit Factor: 0.29
+    Return: -19097.5%
+    Final Balance: $-5699.25
+    Max DD: -19101.3%
+Running backtest on 68605 bars...
+Initial balance: $30.00
+Confidence threshold: 55%
+
+  Confidence 55%:
+    Trades: 30507
+    Win Rate: 14.5%
+    Profit Factor: 0.28
+    Return: -17423.2%
+    Final Balance: $-5196.96
+    Max DD: -17427.6%
+Running backtest on 68605 bars...
+Initial balance: $30.00
+Confidence threshold: 60%
+
+  Confidence 60%:
+    Trades: 25845
+    Win Rate: 13.8%
+    Profit Factor: 0.27
+    Return: -15177.0%
+    Final Balance: $-4523.10
+    Max DD: -15177.6%
+
+--- Testing with $100 account ---
+Running backtest on 68605 bars...
+Initial balance: $100.00
+Confidence threshold: 50%
+
+  Confidence 50%:
+    Trades: 33825
+    Win Rate: 14.7%
+    Profit Factor: 0.29
+    Return: -5729.3%
+    Final Balance: $-5629.25
+    Max DD: -5730.4%
+Running backtest on 68605 bars...
+Initial balance: $100.00
+Confidence threshold: 55%
+
+  Confidence 55%:
+    Trades: 30507
+    Win Rate: 14.5%
+    Profit Factor: 0.28
+    Return: -5227.0%
+    Final Balance: $-5126.96
+    Max DD: -5228.3%
+Running backtest on 68605 bars...
+Initial balance: $100.00
+Confidence threshold: 60%
+
+  Confidence 60%:
+    Trades: 25845
+    Win Rate: 13.8%
+    Profit Factor: 0.27
+    Return: -4553.1%
+    Final Balance: $-4453.10
+    Max DD: -4553.3%
+
+--- Testing with $500 account ---
+Running backtest on 68605 bars...
+Initial balance: $500.00
+Confidence threshold: 50%
+
+  Confidence 50%:
+    Trades: 33825
+    Win Rate: 14.7%
+    Profit Factor: 0.29
+    Return: -2291.7%
+    Final Balance: $-10958.50
+    Max DD: -2292.2%
+Running backtest on 68605 bars...
+Initial balance: $500.00
+Confidence threshold: 55%
+
+  Confidence 55%:
+    Trades: 30507
+    Win Rate: 14.5%
+    Profit Factor: 0.28
+    Return: -2090.8%
+    Final Balance: $-9953.92
+    Max DD: -2091.3%
+Running backtest on 68605 bars...
+Initial balance: $500.00
+Confidence threshold: 60%
+
+  Confidence 60%:
+    Trades: 25845
+    Win Rate: 13.8%
+    Profit Factor: 0.27
+    Return: -1821.2%
+    Final Balance: $-8606.20
+    Max DD: -1821.3%
+
+--- Testing with $1000 account ---
+Running backtest on 68605 bars...
+Initial balance: $1000.00
+Confidence threshold: 50%
+
+  Confidence 50%:
+    Trades: 33825
+    Win Rate: 14.7%
+    Profit Factor: 0.29
+    Return: -2864.6%
+    Final Balance: $-27646.25
+    Max DD: -2865.2%
+Running backtest on 68605 bars...
+Initial balance: $1000.00
+Confidence threshold: 55%
+
+  Confidence 55%:
+    Trades: 30507
+    Win Rate: 14.5%
+    Profit Factor: 0.28
+    Return: -2613.5%
+    Final Balance: $-25134.80
+    Max DD: -2614.1%
+Running backtest on 68605 bars...
+Initial balance: $1000.00
+Confidence threshold: 60%
+
+  Confidence 60%:
+    Trades: 25845
+    Win Rate: 13.8%
+    Profit Factor: 0.27
+    Return: -2276.6%
+    Final Balance: $-21765.50
+    Max DD: -2276.6%
+
+======================================================================
+6. OPTIMIZATION RESULTS
+======================================================================
+
+⚠️  NO PROFITABLE CONFIGURATIONS FOUND
+
+All tested configurations:
+ account_size  confidence  lot_size  trades  win_rate  profit_factor  return_pct  final_balance  max_drawdown
+           30          50      0.01   33825 14.749446       0.290415  -19097.500       -5699.25 -19101.266667
+           30          55      0.01   30507 14.488478       0.284405  -17423.200       -5196.96 -17427.600000
+           30          60      0.01   25845 13.844070       0.269723  -15177.000       -4523.10 -15177.633333
+          100          50      0.01   33825 14.749446       0.290415   -5729.250       -5629.25  -5730.380000
+          100          55      0.01   30507 14.488478       0.284405   -5226.960       -5126.96  -5228.280000
+          100          60      0.01   25845 13.844070       0.269723   -4553.100       -4453.10  -4553.290000
+          500          50      0.02   33825 14.749446       0.290415   -2291.700      -10958.50  -2292.152000
+          500          55      0.02   30507 14.488478       0.284405   -2090.784       -9953.92  -2091.312000
+          500          60      0.02   25845 13.844070       0.269723   -1821.240       -8606.20  -1821.316000
+         1000          50      0.05   33825 14.749446       0.290415   -2864.625      -27646.25  -2865.190000
+         1000          55      0.05   30507 14.488478       0.284405   -2613.480      -25134.80  -2614.140000
+         1000          60      0.05   25845 13.844070       0.269723   -2276.550      -21765.50  -2276.645000
+
+📋 RECOMMENDATIONS:
+   1. Model needs more training data or better features
+   2. Try different lookahead_bars or profit_threshold
+   3. Consider ensemble models or feature selection
+   4. Add market regime filters (trending vs ranging)
+   5. Implement time-of-day filters (avoid low liquidity)
+
+======================================================================
+BACKTEST COMPLETE
+======================================================================
