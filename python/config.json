@@ -1,0 +1,25 @@
+{
+  "symbol": "XAUUSD",
+  "magic_number": 20260117,
+  "timeframe": "M15",
+  "lot_size": 0.01,
+  "sl_points": 20,
+  "tp_points": 40,
+  "max_spread": 30,
+  "confidence_threshold": 70,
+  "daily_profit_target": 3.0,
+  "daily_loss_limit": 2.0,
+  "max_trades_per_day": 10,
+  "min_trade_interval_minutes": 15,
+  "use_llm": false,
+  "llm": {
+    "provider": "claude",
+    "api_key": null,
+    "call_interval_hours": 1
+  },
+  "trading_hours": {
+    "enabled": true,
+    "start_hour": 8,
+    "end_hour": 20
+  }
+}
