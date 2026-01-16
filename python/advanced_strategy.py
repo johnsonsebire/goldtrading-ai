@@ -25,7 +25,8 @@ class AdvancedStrategy:
         trailing_stop_activation_pct: float = 30.0,  # Activate trailing at 30% of TP
         trailing_stop_distance_pct: float = 40.0,  # Trail at 40% of max profit
         adx_threshold: float = 25.0,  # Minimum ADX for trending market
-        min_profit_to_lock: float = 1.0  # Lock profits starting from $1
+        min_profit_to_lock: float = 1.0,  # Lock profits starting from $1
+        enable_news_filter: bool = True  # Avoid trading during major news events
     ):
         """
         Initialize advanced strategy
@@ -66,6 +67,9 @@ class AdvancedStrategy:
         self.adx_threshold = adx_threshold
         self.min_profit_to_lock = min_profit_to_lock
         
+        # News filter
+        self.enable_news_filter = enable_news_filter
+        
         # Trade tracking
         self.trades: List[Dict] = []
         self.equity_curve: List[float] = [initial_balance]
@@ -73,14 +77,17 @@ class AdvancedStrategy:
         self.current_day = None
         
     def reset_daily_stats(self, current_date):
-        """Reset daily profit tracking"""
+        """Reset daily profit tracking and recalculate daily target based on current balance"""
         if self.current_day != current_date:
             self.current_day = current_date
             self.daily_profit = 0.0
             
+            # Recalculate daily profit target based on CURRENT balance (compounding)
+            self.daily_profit_target = self.balance * (self.daily_profit_target_pct / 100)
+            
             # Re-enable trading if we were paused and it's a new day
             if self.trading_paused:
-                print(f"  New day - resuming trading after pause")
+                print(f"  New day - resuming trading after pause (Balance: ${self.balance:.2f}, Target: ${self.daily_profit_target:.2f})")
                 self.trading_paused = False
                 self.consecutive_losses = 0
     
@@ -106,6 +113,69 @@ class AdvancedStrategy:
             return False, "Non-trending market"
         
         return True, f"Trending market (ADX={adx:.1f})"
+    
+    def is_news_time(self, timestamp: pd.Timestamp) -> Tuple[bool, str]:
+        """
+        Check if current time is during major news events
+        Major XAU/USD news events:
+        - US Economic data: 8:30 AM EST (13:30 UTC) - NFP, CPI, PPI, Retail Sales
+        - FOMC meetings: 2:00 PM EST (19:00 UTC)
+        - First Friday of month (NFP)
+        
+        Returns:
+            (is_news_time, reason)
+        """
+        if not self.enable_news_filter:
+            return False, "News filter disabled"
+        
+        hour = timestamp.hour
+        minute = timestamp.minute
+        day_of_week = timestamp.dayofweek
+        
+        # Avoid trading 30 minutes before and after major news times
+        # 8:30 AM EST = 13:30 UTC (major US economic data releases)
+        if hour == 13 and minute >= 0 and minute < 60:
+            return True, "US economic data release time (13:30 UTC)"
+        if hour == 14 and minute < 30:
+            return True, "Post-news volatility period"
+        
+        # 2:00 PM EST = 19:00 UTC (FOMC announcements)
+        if hour == 19 and minute < 60:
+            return True, "FOMC announcement time (19:00 UTC)"
+        if hour == 20 and minute < 30:
+            return True, "Post-FOMC volatility"
+        
+        # First Friday of month (NFP - Non-Farm Payrolls)
+        # Check if it's Friday (4) and first week of month
+        if day_of_week == 4 and timestamp.day <= 7:
+            if (hour == 13 and minute >= 0) or (hour == 14 and minute < 30):
+                return True, "NFP release day (first Friday)"
+        
+        # London open high volatility (8:00-9:00 UTC)
+        if hour == 8:
+            return True, "London open volatility (8:00 UTC)"
+        
+        return False, "No news events"
+    
+    def check_can_trade_with_time(self, bar: pd.Series, timestamp: pd.Timestamp) -> Tuple[bool, str]:
+        """
+        Comprehensive check including news filter
+        
+        Returns:
+            (can_trade, reason)
+        """
+        # Check news time first (most restrictive)
+        is_news, news_msg = self.is_news_time(timestamp)
+        if is_news:
+            return False, news_msg
+        
+        # Then check other conditions
+        return self.check_can_trade(bar)
+    
+    def check_can_trade(self, bar: pd.Series) -> Tuple[bool, str]:
+        # NY open high volatility (13:00-14:00 UTC, but already covered above)
+        
+        return False, "Clear to trade"
     
     def check_can_trade(self, bar: pd.Series) -> Tuple[bool, str]:
         """
@@ -320,6 +390,7 @@ class AdvancedStrategy:
             confidence_scores: Confidence scores (0-100)
             confidence_threshold: Minimum confidence to trade
             
+        print(f"News filter: {'Enabled' if self.enable_news_filter else 'Disabled'}")
         Returns:
             Dictionary with performance metrics
         """
@@ -333,7 +404,7 @@ class AdvancedStrategy:
         
         print(f"Running advanced backtest on {len(df)} bars...")
         print(f"Initial balance: ${self.initial_balance:.2f}")
-        print(f"Daily profit target: {self.daily_profit_target_pct}% (${self.daily_profit_target:.2f})")
+        print(f"Daily profit target: {self.daily_profit_target_pct}% (${self.daily_profit_target:.2f} initially, compounds daily)")
         print(f"Regime filter: ADX > {self.adx_threshold}")
         
         i = 0
@@ -341,16 +412,20 @@ class AdvancedStrategy:
         trades_skipped_regime = 0
         trades_skipped_target = 0
         trades_skipped_paused = 0
+        trades_skipped_news = 0
         
         while i < len(df) - 1:
             bar = df.iloc[i]
             
-            # Get current date (handle both indexed and non-indexed dataframes)
+            # Get current date and timestamp
             if isinstance(df.index[i], pd.Timestamp):
-                current_date = df.index[i].date()
+                current_timestamp = df.index[i]
+                current_date = current_timestamp.date()
             elif 'time' in df.columns:
-                current_date = df.iloc[i]['time'].date()
+                current_timestamp = df.iloc[i]['time']
+                current_date = current_timestamp.date()
             else:
+                current_timestamp = pd.Timestamp.now()
                 current_date = None
             
             # Reset daily stats
@@ -362,11 +437,13 @@ class AdvancedStrategy:
                 i += 1
                 continue
             
-            # Check if we can trade
-            can_trade, reason = self.check_can_trade(bar)
+            # Check if we can trade (including news filter)
+            can_trade, reason = self.check_can_trade_with_time(bar, current_timestamp)
             if not can_trade:
                 if 'Ranging' in reason or 'trending' in reason:
                     trades_skipped_regime += 1
+                elif 'news' in reason.lower() or 'volatility' in reason.lower() or 'NFP' in reason or 'FOMC' in reason or 'London' in reason:
+                    trades_skipped_news += 1
                 elif 'target reached' in reason:
                     trades_skipped_target += 1
                 elif 'paused' in reason:
@@ -421,6 +498,7 @@ class AdvancedStrategy:
         print(f"  Skipped (regime): {trades_skipped_regime}")
         print(f"  Skipped (daily target): {trades_skipped_target}")
         print(f"  Skipped (paused): {trades_skipped_paused}")
+        print(f"  Skipped (news events): {trades_skipped_news}")
         
         # Calculate metrics
         metrics = self.calculate_metrics()

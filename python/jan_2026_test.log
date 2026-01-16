@@ -1,0 +1,29 @@
+================================================================================
+JANUARY 2026 BACKTEST - FIRST 2 WEEKS
+Final Validation Before Live Trading
+2.0% Daily Target | Compounding + News Filter
+================================================================================
+
+Results will be saved to: results/jan_2026_20260116_203555
+
+1. Loading trained model...
+   Model: xgboost_full_20260116_191741_20260116_191741.joblib
+   ✓ Model loaded!
+
+2. Loading test data (Jan 1-15, 2026)...
+Loading 15m data from ../dataset/XAU_15m_data.csv...
+Traceback (most recent call last):
+  File "/home/johnsonsebire/www/EA Dev/python/test_2026_jan.py", line 44, in <module>
+    df_full = loader.load_timeframe('15m', start_date='2026-01-01', end_date='2026-01-16')
+  File "/home/johnsonsebire/www/EA Dev/python/data_loader.py", line 85, in load_timeframe
+    print(f"Loaded {len(df)} bars from {df.index[0]} to {df.index[-1]}")
+                                        ~~~~~~~~^^^
+  File "/home/johnsonsebire/www/EA Dev/python/venv/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 5401, in __getitem__
+    return getitem(key)
+  File "/home/johnsonsebire/www/EA Dev/python/venv/lib/python3.13/site-packages/pandas/core/arrays/datetimelike.py", line 398, in __getitem__
+    result = cast("Union[Self, DTScalarOrNaT]", super().__getitem__(key))
+                                                ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/johnsonsebire/www/EA Dev/python/venv/lib/python3.13/site-packages/pandas/core/arrays/_mixins.py", line 284, in __getitem__
+    result = self._ndarray[key]
+             ~~~~~~~~~~~~~^^^^^
+IndexError: index 0 is out of bounds for axis 0 with size 0

@@ -1,0 +1,642 @@
+================================================================================
+MULTI-YEAR BACKTEST - 90 DAYS PER YEAR
+Testing: 2023 | 2024 | 2025
+2.0% Daily Target | Compounding + News Filter
+================================================================================
+
+Results will be saved to: results/multi_year_20260116_203105
+
+1. Loading trained model...
+   Model: xgboost_full_20260116_191741_20260116_191741.joblib
+   ✓ Model loaded!
+
+================================================================================
+TESTING PERIOD 1/3: 2023 Q1-Q2
+================================================================================
+
+2. Loading test data (2023 Q1-Q2)...
+Loading 15m data from ../dataset/XAU_15m_data.csv...
+Loaded 9630 bars from 2023-01-03 01:00:00 to 2023-05-30 23:45:00
+   ✓ Loaded 9,000 bars
+   ✓ Date range: 2023-01-03 01:00:00 to 2023-05-22 01:45:00
+   ✓ Trading days: 99
+
+3. Generating features...
+Generating features...
+Dropped 199 rows with NaN values (warmup period)
+Total features generated: 92
+   ✓ Generated 92 features
+
+4. Generating predictions...
+   ✓ Predictions: 8,801
+   ✓ Mean confidence: 64.2%
+
+5. Testing account sizes for 2023...
+
+================================================================================
+Testing: $30 Account | 2023
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $30.00
+Daily profit target: 2.0% ($0.60 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $42.47, Target: $0.85)
+  New day - resuming trading after pause (Balance: $108.23, Target: $2.16)
+  New day - resuming trading after pause (Balance: $130.64, Target: $2.61)
+  New day - resuming trading after pause (Balance: $121.11, Target: $2.42)
+
+Trade Filtering Stats:
+  Trades taken: 415
+  Skipped (regime): 795
+  Skipped (daily target): 3061
+  Skipped (paused): 146
+  Skipped (news events): 856
+
+📊 Results:
+   Final Balance:  $156.79
+   Net Profit:     $126.79
+   Return:         422.62%
+   Win Rate:       52.3%
+   Profit Factor:  1.46
+   Trades:         415
+   Max Drawdown:   -120.97%
+   ✓ Trades exported to results/multi_year_20260116_203105/2023/trades_$30.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2023/equity_$30.png
+
+================================================================================
+Testing: $50 Account | 2023
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $50.00
+Daily profit target: 2.0% ($1.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $73.20, Target: $1.46)
+  New day - resuming trading after pause (Balance: $163.48, Target: $3.27)
+  New day - resuming trading after pause (Balance: $182.86, Target: $3.66)
+  New day - resuming trading after pause (Balance: $177.42, Target: $3.55)
+  New day - resuming trading after pause (Balance: $172.45, Target: $3.45)
+
+Trade Filtering Stats:
+  Trades taken: 480
+  Skipped (regime): 836
+  Skipped (daily target): 2645
+  Skipped (paused): 160
+  Skipped (news events): 815
+
+📊 Results:
+   Final Balance:  $197.46
+   Net Profit:     $147.46
+   Return:         294.92%
+   Win Rate:       52.7%
+   Profit Factor:  1.42
+   Trades:         480
+   Max Drawdown:   -64.41%
+   ✓ Trades exported to results/multi_year_20260116_203105/2023/trades_$50.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2023/equity_$50.png
+
+================================================================================
+Testing: $100 Account | 2023
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $100.00
+Daily profit target: 2.0% ($2.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $119.40, Target: $2.39)
+  New day - resuming trading after pause (Balance: $128.09, Target: $2.56)
+  New day - resuming trading after pause (Balance: $135.70, Target: $2.71)
+  New day - resuming trading after pause (Balance: $216.60, Target: $4.33)
+  New day - resuming trading after pause (Balance: $230.89, Target: $4.62)
+  New day - resuming trading after pause (Balance: $225.45, Target: $4.51)
+  New day - resuming trading after pause (Balance: $220.48, Target: $4.41)
+
+Trade Filtering Stats:
+  Trades taken: 544
+  Skipped (regime): 915
+  Skipped (daily target): 2179
+  Skipped (paused): 227
+  Skipped (news events): 779
+
+📊 Results:
+   Final Balance:  $242.69
+   Net Profit:     $142.69
+   Return:         142.69%
+   Win Rate:       52.2%
+   Profit Factor:  1.35
+   Trades:         544
+   Max Drawdown:   -32.21%
+   ✓ Trades exported to results/multi_year_20260116_203105/2023/trades_$100.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2023/equity_$100.png
+
+================================================================================
+Testing: $500 Account | 2023
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $500.00
+Daily profit target: 2.0% ($10.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $572.22, Target: $11.44)
+  New day - resuming trading after pause (Balance: $624.53, Target: $12.49)
+  New day - resuming trading after pause (Balance: $616.35, Target: $12.33)
+  New day - resuming trading after pause (Balance: $840.26, Target: $16.81)
+  New day - resuming trading after pause (Balance: $918.18, Target: $18.36)
+  New day - resuming trading after pause (Balance: $933.83, Target: $18.68)
+  New day - resuming trading after pause (Balance: $924.21, Target: $18.48)
+
+Trade Filtering Stats:
+  Trades taken: 702
+  Skipped (regime): 1103
+  Skipped (daily target): 989
+  Skipped (paused): 193
+  Skipped (news events): 648
+
+📊 Results:
+   Final Balance:  $976.18
+   Net Profit:     $476.18
+   Return:         95.24%
+   Win Rate:       53.3%
+   Profit Factor:  1.41
+   Trades:         702
+   Max Drawdown:   -12.15%
+   ✓ Trades exported to results/multi_year_20260116_203105/2023/trades_$500.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2023/equity_$500.png
+
+================================================================================
+Testing: $1000 Account | 2023
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $1000.00
+Daily profit target: 2.0% ($20.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $1125.49, Target: $22.51)
+  New day - resuming trading after pause (Balance: $1243.49, Target: $24.87)
+  New day - resuming trading after pause (Balance: $1223.05, Target: $24.46)
+  New day - resuming trading after pause (Balance: $1692.94, Target: $33.86)
+  New day - resuming trading after pause (Balance: $1816.40, Target: $36.33)
+  New day - resuming trading after pause (Balance: $1849.87, Target: $37.00)
+  New day - resuming trading after pause (Balance: $1804.49, Target: $36.09)
+
+Trade Filtering Stats:
+  Trades taken: 663
+  Skipped (regime): 1111
+  Skipped (daily target): 1295
+  Skipped (paused): 193
+  Skipped (news events): 697
+
+📊 Results:
+   Final Balance:  $1932.94
+   Net Profit:     $932.94
+   Return:         93.29%
+   Win Rate:       52.6%
+   Profit Factor:  1.34
+   Trades:         663
+   Max Drawdown:   -15.19%
+   ✓ Trades exported to results/multi_year_20260116_203105/2023/trades_$1000.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2023/equity_$1000.png
+
+✓ Period summary saved to results/multi_year_20260116_203105/2023/summary_2023.csv
+
+================================================================================
+📊 SUMMARY - 2023 Q1-Q2
+================================================================================
+
+Account    Final        Profit       Return     Win Rate   PF     Trades   Max DD  
+--------------------------------------------------------------------------------
+$30        $156.79      $126.79      422.62   % 52.3     % 1.46   415     -120.97%
+$50        $197.46      $147.46      294.92   % 52.7     % 1.42   480     -64.41 %
+$100       $242.69      $142.69      142.69   % 52.2     % 1.35   544     -32.21 %
+$500       $976.18      $476.18      95.24    % 53.3     % 1.41   702     -12.15 %
+$1000      $1932.94     $932.94      93.29    % 52.6     % 1.34   663     -15.19 %
+
+================================================================================
+TESTING PERIOD 2/3: 2024 Q1-Q2
+================================================================================
+
+2. Loading test data (2024 Q1-Q2)...
+Loading 15m data from ../dataset/XAU_15m_data.csv...
+Loaded 9815 bars from 2024-01-02 01:00:00 to 2024-05-30 23:45:00
+   ✓ Loaded 9,000 bars
+   ✓ Date range: 2024-01-02 01:00:00 to 2024-05-20 01:30:00
+   ✓ Trading days: 99
+
+3. Generating features...
+Generating features...
+Dropped 199 rows with NaN values (warmup period)
+Total features generated: 92
+   ✓ Generated 92 features
+
+4. Generating predictions...
+   ✓ Predictions: 8,801
+   ✓ Mean confidence: 64.0%
+
+5. Testing account sizes for 2024...
+
+================================================================================
+Testing: $30 Account | 2024
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $30.00
+Daily profit target: 2.0% ($0.60 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $41.82, Target: $0.84)
+
+Trade Filtering Stats:
+  Trades taken: 346
+  Skipped (regime): 694
+  Skipped (daily target): 3518
+  Skipped (paused): 44
+  Skipped (news events): 910
+
+📊 Results:
+   Final Balance:  $126.72
+   Net Profit:     $96.72
+   Return:         322.41%
+   Win Rate:       68.8%
+   Profit Factor:  1.40
+   Trades:         346
+   Max Drawdown:   -68.58%
+   ✓ Trades exported to results/multi_year_20260116_203105/2024/trades_$30.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2024/equity_$30.png
+
+================================================================================
+Testing: $50 Account | 2024
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $50.00
+Daily profit target: 2.0% ($1.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $63.90, Target: $1.28)
+  New day - resuming trading after pause (Balance: $60.16, Target: $1.20)
+
+Trade Filtering Stats:
+  Trades taken: 412
+  Skipped (regime): 832
+  Skipped (daily target): 2992
+  Skipped (paused): 76
+  Skipped (news events): 879
+
+📊 Results:
+   Final Balance:  $183.32
+   Net Profit:     $133.32
+   Return:         266.64%
+   Win Rate:       68.9%
+   Profit Factor:  1.47
+   Trades:         412
+   Max Drawdown:   -46.17%
+   ✓ Trades exported to results/multi_year_20260116_203105/2024/trades_$50.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2024/equity_$50.png
+
+================================================================================
+Testing: $100 Account | 2024
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $100.00
+Daily profit target: 2.0% ($2.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $103.77, Target: $2.08)
+  New day - resuming trading after pause (Balance: $104.19, Target: $2.08)
+  New day - resuming trading after pause (Balance: $108.01, Target: $2.16)
+  New day - resuming trading after pause (Balance: $104.27, Target: $2.09)
+
+Trade Filtering Stats:
+  Trades taken: 495
+  Skipped (regime): 920
+  Skipped (daily target): 2365
+  Skipped (paused): 179
+  Skipped (news events): 843
+
+📊 Results:
+   Final Balance:  $281.92
+   Net Profit:     $181.92
+   Return:         181.92%
+   Win Rate:       68.9%
+   Profit Factor:  1.48
+   Trades:         495
+   Max Drawdown:   -21.63%
+   ✓ Trades exported to results/multi_year_20260116_203105/2024/trades_$100.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2024/equity_$100.png
+
+================================================================================
+Testing: $500 Account | 2024
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $500.00
+Daily profit target: 2.0% ($10.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $527.52, Target: $10.55)
+  New day - resuming trading after pause (Balance: $510.55, Target: $10.21)
+  New day - resuming trading after pause (Balance: $496.75, Target: $9.94)
+  New day - resuming trading after pause (Balance: $510.42, Target: $10.21)
+  New day - resuming trading after pause (Balance: $517.13, Target: $10.34)
+  New day - resuming trading after pause (Balance: $504.33, Target: $10.09)
+  New day - resuming trading after pause (Balance: $504.51, Target: $10.09)
+  New day - resuming trading after pause (Balance: $739.39, Target: $14.79)
+
+Trade Filtering Stats:
+  Trades taken: 630
+  Skipped (regime): 1034
+  Skipped (daily target): 1261
+  Skipped (paused): 290
+  Skipped (news events): 727
+
+📊 Results:
+   Final Balance:  $881.55
+   Net Profit:     $381.55
+   Return:         76.31%
+   Win Rate:       67.5%
+   Profit Factor:  1.34
+   Trades:         630
+   Max Drawdown:   -20.91%
+   ✓ Trades exported to results/multi_year_20260116_203105/2024/trades_$500.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2024/equity_$500.png
+
+================================================================================
+Testing: $1000 Account | 2024
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $1000.00
+Daily profit target: 2.0% ($20.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $1031.11, Target: $20.62)
+  New day - resuming trading after pause (Balance: $996.61, Target: $19.93)
+  New day - resuming trading after pause (Balance: $1030.77, Target: $20.62)
+  New day - resuming trading after pause (Balance: $1061.78, Target: $21.24)
+  New day - resuming trading after pause (Balance: $1062.22, Target: $21.24)
+
+Trade Filtering Stats:
+  Trades taken: 610
+  Skipped (regime): 1019
+  Skipped (daily target): 1458
+  Skipped (paused): 224
+  Skipped (news events): 739
+
+📊 Results:
+   Final Balance:  $2157.21
+   Net Profit:     $1157.22
+   Return:         115.72%
+   Win Rate:       68.5%
+   Profit Factor:  1.46
+   Trades:         610
+   Max Drawdown:   -16.77%
+   ✓ Trades exported to results/multi_year_20260116_203105/2024/trades_$1000.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2024/equity_$1000.png
+
+✓ Period summary saved to results/multi_year_20260116_203105/2024/summary_2024.csv
+
+================================================================================
+📊 SUMMARY - 2024 Q1-Q2
+================================================================================
+
+Account    Final        Profit       Return     Win Rate   PF     Trades   Max DD  
+--------------------------------------------------------------------------------
+$30        $126.72      $96.72       322.41   % 68.8     % 1.40   346     -68.58 %
+$50        $183.32      $133.32      266.64   % 68.9     % 1.47   412     -46.17 %
+$100       $281.92      $181.92      181.92   % 68.9     % 1.48   495     -21.63 %
+$500       $881.55      $381.55      76.31    % 67.5     % 1.34   630     -20.91 %
+$1000      $2157.21     $1157.22     115.72   % 68.5     % 1.46   610     -16.77 %
+
+================================================================================
+TESTING PERIOD 3/3: 2025 Q1-Q2
+================================================================================
+
+2. Loading test data (2025 Q1-Q2)...
+Loading 15m data from ../dataset/XAU_15m_data.csv...
+Loaded 9703 bars from 2025-01-02 01:00:00 to 2025-05-30 23:45:00
+   ✓ Loaded 9,000 bars
+   ✓ Date range: 2025-01-02 01:00:00 to 2025-05-21 05:15:00
+   ✓ Trading days: 99
+
+3. Generating features...
+Generating features...
+Dropped 199 rows with NaN values (warmup period)
+Total features generated: 92
+   ✓ Generated 92 features
+
+4. Generating predictions...
+   ✓ Predictions: 8,801
+   ✓ Mean confidence: 64.1%
+
+5. Testing account sizes for 2025...
+
+================================================================================
+Testing: $30 Account | 2025
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $30.00
+Daily profit target: 2.0% ($0.60 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $32.30, Target: $0.65)
+  New day - resuming trading after pause (Balance: $121.82, Target: $2.44)
+
+Trade Filtering Stats:
+  Trades taken: 340
+  Skipped (regime): 737
+  Skipped (daily target): 3515
+  Skipped (paused): 42
+  Skipped (news events): 856
+
+📊 Results:
+   Final Balance:  $172.66
+   Net Profit:     $142.66
+   Return:         475.53%
+   Win Rate:       73.5%
+   Profit Factor:  1.26
+   Trades:         340
+   Max Drawdown:   -349.26%
+   ✓ Trades exported to results/multi_year_20260116_203105/2025/trades_$30.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2025/equity_$30.png
+
+================================================================================
+Testing: $50 Account | 2025
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $50.00
+Daily profit target: 2.0% ($1.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $53.50, Target: $1.07)
+  New day - resuming trading after pause (Balance: $156.81, Target: $3.14)
+
+Trade Filtering Stats:
+  Trades taken: 361
+  Skipped (regime): 775
+  Skipped (daily target): 3376
+  Skipped (paused): 42
+  Skipped (news events): 846
+
+📊 Results:
+   Final Balance:  $212.53
+   Net Profit:     $162.53
+   Return:         325.06%
+   Win Rate:       74.0%
+   Profit Factor:  1.28
+   Trades:         361
+   Max Drawdown:   -209.56%
+   ✓ Trades exported to results/multi_year_20260116_203105/2025/trades_$50.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2025/equity_$50.png
+
+================================================================================
+Testing: $100 Account | 2025
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $100.00
+Daily profit target: 2.0% ($2.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $117.78, Target: $2.36)
+  New day - resuming trading after pause (Balance: $116.90, Target: $2.34)
+
+Trade Filtering Stats:
+  Trades taken: 455
+  Skipped (regime): 927
+  Skipped (daily target): 2721
+  Skipped (paused): 11
+  Skipped (news events): 768
+
+📊 Results:
+   Final Balance:  $369.60
+   Net Profit:     $269.60
+   Return:         269.60%
+   Win Rate:       74.7%
+   Profit Factor:  1.37
+   Trades:         455
+   Max Drawdown:   -80.52%
+   ✓ Trades exported to results/multi_year_20260116_203105/2025/trades_$100.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2025/equity_$100.png
+
+================================================================================
+Testing: $500 Account | 2025
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $500.00
+Daily profit target: 2.0% ($10.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $561.56, Target: $11.23)
+  New day - resuming trading after pause (Balance: $575.60, Target: $11.51)
+
+Trade Filtering Stats:
+  Trades taken: 595
+  Skipped (regime): 1039
+  Skipped (daily target): 1849
+  Skipped (paused): 11
+  Skipped (news events): 680
+
+📊 Results:
+   Final Balance:  $1179.00
+   Net Profit:     $679.00
+   Return:         135.80%
+   Win Rate:       75.6%
+   Profit Factor:  1.35
+   Trades:         595
+   Max Drawdown:   -32.21%
+   ✓ Trades exported to results/multi_year_20260116_203105/2025/trades_$500.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2025/equity_$500.png
+
+================================================================================
+Testing: $1000 Account | 2025
+================================================================================
+Running advanced backtest on 8801 bars...
+Initial balance: $1000.00
+Daily profit target: 2.0% ($20.00 initially, compounds daily)
+Regime filter: ADX > 25.0
+  New day - resuming trading after pause (Balance: $1144.21, Target: $22.88)
+  New day - resuming trading after pause (Balance: $1170.77, Target: $23.42)
+
+Trade Filtering Stats:
+  Trades taken: 566
+  Skipped (regime): 993
+  Skipped (daily target): 2056
+  Skipped (paused): 11
+  Skipped (news events): 705
+
+📊 Results:
+   Final Balance:  $2692.91
+   Net Profit:     $1692.91
+   Return:         169.29%
+   Win Rate:       75.8%
+   Profit Factor:  1.37
+   Trades:         566
+   Max Drawdown:   -40.26%
+   ✓ Trades exported to results/multi_year_20260116_203105/2025/trades_$1000.csv
+   ✓ Equity curve saved to results/multi_year_20260116_203105/2025/equity_$1000.png
+
+✓ Period summary saved to results/multi_year_20260116_203105/2025/summary_2025.csv
+
+================================================================================
+📊 SUMMARY - 2025 Q1-Q2
+================================================================================
+
+Account    Final        Profit       Return     Win Rate   PF     Trades   Max DD  
+--------------------------------------------------------------------------------
+$30        $172.66      $142.66      475.53   % 73.5     % 1.26   340     -349.26%
+$50        $212.53      $162.53      325.06   % 74.0     % 1.28   361     -209.56%
+$100       $369.60      $269.60      269.60   % 74.7     % 1.37   455     -80.52 %
+$500       $1179.00     $679.00      135.80   % 75.6     % 1.35   595     -32.21 %
+$1000      $2692.91     $1692.91     169.29   % 75.8     % 1.37   566     -40.26 %
+
+================================================================================
+🏆 MULTI-YEAR COMPARISON - ALL PERIODS
+================================================================================
+
+📊 PERFORMANCE BY ACCOUNT SIZE (Across All Years)
+================================================================================
+
+$30 Account:
+  Year     Final        Profit       Return     Win Rate   Trades  
+  ----------------------------------------------------------------------
+  2023.0   $156.79      $126.79      422.62   % 52.3     % 415    
+  2024.0   $126.72      $96.72       322.41   % 68.8     % 346    
+  2025.0   $172.66      $142.66      475.53   % 73.5     % 340    
+  AVERAGE                            406.85   % 64.9     % 367.0  
+  Avg Profit Factor: 1.37
+
+$50 Account:
+  Year     Final        Profit       Return     Win Rate   Trades  
+  ----------------------------------------------------------------------
+  2023.0   $197.46      $147.46      294.92   % 52.7     % 480    
+  2024.0   $183.32      $133.32      266.64   % 68.9     % 412    
+  2025.0   $212.53      $162.53      325.06   % 74.0     % 361    
+  AVERAGE                            295.54   % 65.2     % 417.7  
+  Avg Profit Factor: 1.39
+
+$100 Account:
+  Year     Final        Profit       Return     Win Rate   Trades  
+  ----------------------------------------------------------------------
+  2023.0   $242.69      $142.69      142.69   % 52.2     % 544    
+  2024.0   $281.92      $181.92      181.92   % 68.9     % 495    
+  2025.0   $369.60      $269.60      269.60   % 74.7     % 455    
+  AVERAGE                            198.07   % 65.3     % 498.0  
+  Avg Profit Factor: 1.40
+
+$500 Account:
+  Year     Final        Profit       Return     Win Rate   Trades  
+  ----------------------------------------------------------------------
+  2023.0   $976.18      $476.18      95.24    % 53.3     % 702    
+  2024.0   $881.55      $381.55      76.31    % 67.5     % 630    
+  2025.0   $1179.00     $679.00      135.80   % 75.6     % 595    
+  AVERAGE                            102.45   % 65.5     % 642.3  
+  Avg Profit Factor: 1.37
+
+$1000 Account:
+  Year     Final        Profit       Return     Win Rate   Trades  
+  ----------------------------------------------------------------------
+  2023.0   $1932.94     $932.94      93.29    % 52.6     % 663    
+  2024.0   $2157.21     $1157.22     115.72   % 68.5     % 610    
+  2025.0   $2692.91     $1692.91     169.29   % 75.8     % 566    
+  AVERAGE                            126.10   % 65.7     % 613.0  
+  Avg Profit Factor: 1.39
+
+✓ Comprehensive comparison saved to results/multi_year_20260116_203105/comprehensive_comparison.csv
+
+6. Creating year-over-year comparison charts...
+   ✓ Comparison chart saved: results/multi_year_20260116_203105/comparison_$30.png
+   ✓ Comparison chart saved: results/multi_year_20260116_203105/comparison_$50.png
+   ✓ Comparison chart saved: results/multi_year_20260116_203105/comparison_$100.png
+   ✓ Comparison chart saved: results/multi_year_20260116_203105/comparison_$500.png
+   ✓ Comparison chart saved: results/multi_year_20260116_203105/comparison_$1000.png
+
+================================================================================
+✅ MULTI-YEAR TESTING COMPLETE
+================================================================================
+
+📁 All results saved in: results/multi_year_20260116_203105
+   - Individual year folders: results/multi_year_20260116_203105/2023, 2024, 2025
+   - Comprehensive comparison: results/multi_year_20260116_203105/comprehensive_comparison.csv
+   - Year-over-year charts: results/multi_year_20260116_203105/comparison_$*.png
